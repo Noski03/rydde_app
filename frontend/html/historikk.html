@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Historikk – Husarbeid</title>
+  <link rel="icon" href="/img/favicon.svg">
+  <link rel="stylesheet" href="/css/felles.css">
+  <link rel="stylesheet" href="/css/historikk.css">
+  <script type="module" src="/js/historikk.js"></script>
+</head>
+<body class="app">
+  <!-- Første lenke på siden: lar tastaturbrukere hoppe forbi menyen -->
+  <a class="hopp" href="#innhold">Hopp til innhold</a>
+
+  <!-- ===== TOPPLINJE (lik på alle sidene) ===== -->
+  <header class="topplinje">
+    <a class="logo" href="/"><img src="/img/logo.svg" alt=""><span>Husarbeid</span></a>
+    <nav class="hovedmeny" aria-label="Hovedmeny">
+      <ul>
+        <li><a href="/">Oversikt</a></li>
+        <li><a href="/historikk" aria-current="page">Historikk</a></li>
+        <li><a href="/statistikk">Statistikk</a></li>
+        <li id="familie-lenke" hidden><a href="/familie">Familie</a></li>
+      </ul>
+    </nav>
+    <button class="logg-ut" id="logg-ut" type="button">Logg ut</button>
+  </header>
+
+  <main id="innhold" class="side">
+    <h1>Historikk</h1>
+    <p class="dempet">Alt familien har registrert denne uka, nyeste først.</p>
+
+    <!-- Filter: velg hvem du vil se. Valgene lages i historikk.js. -->
+    <div class="felt filter">
+      <label for="filter">Vis registreringer fra</label>
+      <select id="filter">
+        <option value="alle">Hele familien</option>
+      </select>
+    </div>
+
+    <p id="melding" role="status"></p>
+    <ul class="historikk" id="historikk"></ul>
+  </main>
+</body>
+</html>

@@ -1,0 +1,323 @@
+/* ==========================================================================
+   FELLES CSS – brukes av alle sidene
+   ==========================================================================
+   Skrevet «mobil først»: reglene gjelder små skjermer, og
+   @media (min-width: 768px) nederst legger til regler for PC.
+   Avstandene er Fibonacci-tall (5, 8, 13, 21, 34, 55) – det gylne snitt.
+   ========================================================================== */
+
+
+/* ===== SKRIFTTYPE =====
+   Familjen Grotesk ligger på vår egen server (lisens: /fonts/OFL.txt) */
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("/fonts/familjen-grotesk-latin.woff2") format("woff2");
+  font-weight: 400 700;
+}
+
+
+/* ===== FARGER =====
+   Står bare her. Vil du bytte en farge i hele appen, endrer du den her. */
+:root {
+  --marine: #18355a;      /* hovedfarge */
+  --marine-2: #244468;    /* litt lysere marine */
+  --korall: #ff8a65;      /* «gjør noe»-knapper og aktiv meny */
+  --blekk: #1a1f2b;       /* tekst */
+  --papir: #f7f8fa;       /* bakgrunn */
+  --frost: #e6ebf1;       /* lys grå */
+  --linje: #d6dde6;       /* skillelinjer */
+  --dempet: #566173;      /* grå tekst på lys bunn */
+  --dempet-lys: #c3cfdf;  /* grå tekst på mørk bunn */
+  --feil: #b03a2e;        /* feilmeldinger */
+}
+
+
+/* ===== GRUNNOPPSETT ===== */
+* {
+  box-sizing: border-box; /* bredden inkluderer padding */
+}
+
+/* Elementer med hidden-attributtet skal alltid være skjult */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: "Familjen Grotesk", Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--blekk);
+  background: var(--papir);
+}
+
+h1, h2, p {
+  margin-top: 0;
+}
+
+a {
+  color: var(--marine);
+}
+
+/* Tydelig ramme rundt det som er valgt med tastaturet (Tab) */
+:focus-visible {
+  outline: 3px solid var(--korall);
+  outline-offset: 2px;
+}
+
+/* «Hopp til innhold»: usynlig til man trykker Tab første gang.
+   Da slipper tastaturbrukere å tabbe gjennom hele menyen på hver side. */
+.hopp {
+  position: absolute;
+  left: 13px;
+  top: -100px;
+  z-index: 10;
+  padding: 13px 21px;
+  border-radius: 8px;
+  background: var(--korall);
+  color: var(--blekk);
+  font-weight: 600;
+}
+
+.hopp:focus {
+  top: 13px;
+}
+
+/* Skjult for øyet, men leses opp av skjermlesere */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+
+/* ===== TOPPLINJE ===== */
+.topplinje {
+  background: var(--marine);
+  color: white;
+  padding: 8px 21px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.logo img {
+  width: 34px;
+}
+
+/* «Logg ut» skyves helt til høyre med margin-left: auto */
+.logg-ut {
+  margin-left: auto;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid #7f95b3;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap; /* «Logg ut» skal aldri deles over to linjer */
+  cursor: pointer;
+}
+
+
+/* ===== HOVEDMENY =====
+   Mobil: fast nederst på skjermen, der tommelen rekker.
+   PC: i topplinja (se @media nederst). */
+.hovedmeny {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: white;
+  border-top: 1px solid var(--linje);
+}
+
+.hovedmeny ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hovedmeny li {
+  flex: 1; /* alle menyvalgene like brede */
+}
+
+.hovedmeny a {
+  display: block;
+  padding: 16px 2px;
+  text-align: center;
+  font-size: 14px; /* så fire menyvalg får plass på de minste mobilene */
+  font-weight: 600;
+  color: var(--dempet);
+  text-decoration: none;
+}
+
+/* aria-current="page" står på lenken til siden du er på */
+.hovedmeny a[aria-current="page"] {
+  color: var(--blekk);
+  box-shadow: inset 0 3px 0 var(--korall); /* korall strek øverst */
+}
+
+/* Plass under innholdet så ingenting gjemmer seg bak menyen */
+.app {
+  padding-bottom: 70px;
+}
+
+
+/* ===== SIDER ===== */
+/* max-width + margin: 0 auto = innholdet står midt på store skjermer
+   i stedet for å bli kjempebredt eller legge seg langt ut til venstre */
+.side {
+  padding: 21px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.kort {
+  background: white;
+  border: 1px solid var(--linje);
+  border-radius: 13px;
+  padding: 21px;
+  margin-bottom: 21px;
+}
+
+.dempet {
+  color: var(--dempet);
+}
+
+
+/* ===== KNAPPER OG SKJEMAFELT ===== */
+.knapp {
+  min-height: 44px;   /* minst 44 px – lett å treffe med fingeren */
+  padding: 0 21px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--marine);
+  color: white;
+  font: inherit;      /* knapper arver ikke fonten av seg selv */
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.knapp:hover {
+  background: var(--blekk);
+}
+
+.knapp-korall {
+  background: var(--korall);
+  color: var(--blekk);
+}
+
+.knapp-korall:hover {
+  background: #f2774f;
+}
+
+.felt {
+  display: flex;
+  flex-direction: column; /* label over feltet */
+  gap: 5px;
+  margin-bottom: 13px;
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+select {
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid #7d8796;
+  border-radius: 8px;
+  background: white;
+  font: inherit;
+  font-size: 16px; /* under 16px zoomer iPhone inn i feltet */
+}
+
+/* Melding etter at noe er lagret eller gikk galt */
+.melding {
+  font-weight: 600;
+}
+
+.melding.feil {
+  color: var(--feil);
+}
+
+
+/* ===== AVATAR: farget firkant med forbokstaven ===== */
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--blekk);
+}
+
+
+/* ===== NETTBRETT OG PC (fra 768 px) ===== */
+@media (min-width: 768px) {
+  .topplinje {
+    padding: 13px 34px;
+    gap: 21px;
+  }
+
+  .logo img {
+    width: 55px;
+  }
+
+  /* Menyen flytter opp i topplinja */
+  .hovedmeny {
+    position: static;
+    background: none;
+    border: 0;
+  }
+
+  .hovedmeny ul {
+    gap: 5px;
+  }
+
+  .hovedmeny a {
+    padding: 10px 13px;
+    font-size: 16px;
+    color: var(--dempet-lys);
+  }
+
+  .hovedmeny a[aria-current="page"] {
+    color: white;
+    box-shadow: inset 0 -3px 0 var(--korall); /* korall strek under */
+  }
+
+  .app {
+    padding-bottom: 0;
+  }
+
+  .side {
+    padding: 55px 34px;
+  }
+}
+
+/* ===== STORE SKJERMER (fra 1024 px) ===== */
+@media (min-width: 1024px) {
+  .topplinje {
+    padding: 13px 55px;
+    gap: 34px;
+  }
+}

@@ -1,0 +1,51 @@
+/* ==========================================================================
+   HISTORIKK
+   ========================================================================== */
+
+.filter {
+  max-width: 300px;
+}
+
+.historikk {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Én registrering: avatar | tekst | slett-knapp */
+.historikk li {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 0;
+  border-top: 1px solid var(--linje);
+}
+
+.historikk .tekst {
+  flex: 1; /* teksten tar all ledig plass */
+}
+
+.historikk .hva {
+  font-weight: 600;
+  display: block;
+}
+
+.historikk .naar {
+  font-size: 14px;
+  color: var(--dempet);
+}
+
+.slett {
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid var(--linje);
+  border-radius: 8px;
+  background: white;
+  color: var(--feil);
+  font: inherit;
+  cursor: pointer;
+}
+
+.slett:hover {
+  background: #fbedeb;
+}

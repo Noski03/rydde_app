@@ -1,0 +1,9 @@
+<!-- Fanebildet (favicon): logoen i marine og korall, sentrert i et kvadrat -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -17 89 89" width="64" height="64">
+  <rect x="1" y="1" width="53" height="53" rx="4" fill="#18355A"/>
+  <rect x="56" y="1" width="32" height="32" rx="3" fill="#FF8A65"/>
+  <rect x="69" y="35" width="19" height="19" rx="2.5" fill="#18355A"/>
+  <rect x="56" y="43" width="11" height="11" rx="2" fill="#FF8A65"/>
+  <rect x="56" y="35" width="6" height="6" rx="1" fill="#18355A"/>
+  <rect x="64" y="35" width="3" height="3" rx=".6" fill="#FF8A65"/>
+</svg>

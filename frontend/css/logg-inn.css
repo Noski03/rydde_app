@@ -1,0 +1,88 @@
+/* ==========================================================================
+   INNLOGGINGSSIDEN
+   Mobil: heroen øverst, skjemaet under.
+   PC: heroen til venstre (61,8 %), skjemaet til høyre (38,2 %).
+   ========================================================================== */
+
+.hero {
+  background: var(--marine);
+  color: white;
+  padding: 21px;
+}
+
+.illustrasjon {
+  display: block;
+  max-width: 100%;      /* aldri bredere enn boksen */
+  height: auto;
+  border-radius: 13px;
+  margin-top: 21px;
+}
+
+/* Slagordet vises bare på PC (se under) */
+.slagord {
+  display: none;
+}
+
+.kreditering {
+  margin: 13px 0 0;
+  font-size: 13px;
+  color: var(--dempet-lys);
+}
+
+.skjemadel {
+  padding: 34px 21px;
+  max-width: 420px;
+}
+
+.skjemadel h1 {
+  font-size: 33px;
+  margin-bottom: 5px;
+}
+
+.skjemadel input {
+  width: 100%;
+}
+
+.skjemadel .knapp {
+  width: 100%;
+  min-height: 55px;
+}
+
+
+/* ===== PC: side ved side ===== */
+@media (min-width: 768px) {
+  .innlogging {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  .hero {
+    flex: 1.618;        /* det gylne snitt: 61,8 % */
+    min-width: 0;       /* lar kolonnen krympe – ellers kan det store bildet presse siden bredere enn skjermen */
+    padding: 55px;
+  }
+
+  .logo img {
+    width: 55px;
+  }
+
+  /* På store skjermer skal bildet ikke bli enormt */
+  .illustrasjon {
+    max-width: 700px;
+  }
+
+  .slagord {
+    display: block;
+    margin: 34px 0 0;
+    font-size: 53px;
+    line-height: 1.05;
+    font-weight: 700;
+  }
+
+  .skjemadel {
+    flex: 1;            /* 38,2 % */
+    min-width: 0;
+    align-self: center; /* skjemaet midt på i høyden */
+    padding: 55px 34px;
+  }
+}

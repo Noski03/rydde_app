@@ -1,0 +1,52 @@
+/* ==========================================================================
+   FAMILIE – for voksne
+   ========================================================================== */
+
+.liste {
+  list-style: none;
+  margin: 0 0 21px;
+  padding: 0;
+}
+
+/* Én rad: (avatar) | navn | knapp */
+.liste li {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 8px 0;
+  border-top: 1px solid var(--frost);
+}
+
+.liste .navn {
+  flex: 1;
+  font-weight: 600;
+}
+
+.familie input,
+.familie select {
+  width: 100%;
+}
+
+.slett {
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid var(--linje);
+  border-radius: 8px;
+  background: white;
+  color: var(--feil);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* PC: de to kortene ved siden av hverandre */
+@media (min-width: 900px) {
+  .familie {
+    display: flex;
+    gap: 34px;
+    align-items: flex-start;
+  }
+
+  .familie .kort {
+    flex: 1;
+  }
+}

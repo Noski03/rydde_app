@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Familien – Husarbeid</title>
+  <link rel="icon" href="/img/favicon.svg">
+  <link rel="stylesheet" href="/css/felles.css">
+  <link rel="stylesheet" href="/css/familie.css">
+  <script type="module" src="/js/familie.js"></script>
+</head>
+<body class="app">
+  <!-- Første lenke på siden: lar tastaturbrukere hoppe forbi menyen -->
+  <a class="hopp" href="#innhold">Hopp til innhold</a>
+
+  <!-- ===== TOPPLINJE (lik på alle sidene) =====
+       Serveren slipper bare voksne inn på denne siden. -->
+  <header class="topplinje">
+    <a class="logo" href="/"><img src="/img/logo.svg" alt=""><span>Husarbeid</span></a>
+    <nav class="hovedmeny" aria-label="Hovedmeny">
+      <ul>
+        <li><a href="/">Oversikt</a></li>
+        <li><a href="/historikk">Historikk</a></li>
+        <li><a href="/statistikk">Statistikk</a></li>
+        <li id="familie-lenke" hidden><a href="/familie" aria-current="page">Familie</a></li>
+      </ul>
+    </nav>
+    <button class="logg-ut" id="logg-ut" type="button">Logg ut</button>
+  </header>
+
+  <main id="innhold" class="side">
+    <h1>Familien</h1>
+    <p class="dempet">Som voksen bestemmer du hvilke oppgaver som finnes, og hvem som er med i familien.</p>
+
+    <div class="familie">
+      <!-- ===== OPPGAVER ===== -->
+      <section class="kort">
+        <h2>Oppgaver</h2>
+        <ul class="liste" id="oppgaveliste"></ul>
+
+        <h3>Ny oppgave</h3>
+        <form id="oppgaveskjema">
+          <div class="felt">
+            <label for="oppgave-navn">Navn</label>
+            <input id="oppgave-navn" maxlength="40">
+          </div>
+          <div class="felt">
+            <label for="oppgave-minutter">Vanlig tidsbruk (minutter)</label>
+            <input id="oppgave-minutter" type="number" min="1" max="240" value="10">
+          </div>
+          <div class="felt">
+            <label for="oppgave-poeng">Poeng (1–10, tyngre oppgave = flere poeng)</label>
+            <input id="oppgave-poeng" type="number" min="1" max="10" value="2">
+          </div>
+          <p id="oppgave-melding" role="status"></p>
+          <button class="knapp knapp-korall" type="submit">Legg til oppgave</button>
+        </form>
+      </section>
+
+      <!-- ===== FAMILIEMEDLEMMER ===== -->
+      <section class="kort">
+        <h2>Familiemedlemmer</h2>
+        <ul class="liste" id="medlemsliste"></ul>
+
+        <h3>Nytt familiemedlem</h3>
+        <form id="medlemsskjema">
+          <div class="felt">
+            <label for="medlem-navn">Navn</label>
+            <input id="medlem-navn" maxlength="30">
+          </div>
+          <div class="felt">
+            <label for="medlem-brukernavn">Brukernavn (små bokstaver a–z, tall og _)</label>
+            <input id="medlem-brukernavn" maxlength="20" autocapitalize="none" autocomplete="off">
+          </div>
+          <div class="felt">
+            <label for="medlem-passord">Passord (minst 8 tegn)</label>
+            <input id="medlem-passord" type="password" autocomplete="new-password">
+          </div>
+          <div class="felt">
+            <label for="medlem-farge">Farge</label>
+            <select id="medlem-farge">
+              <option value="#5ACFBC">Turkis</option>
+              <option value="#F5C24E">Gul</option>
+              <option value="#E8608A">Rosa</option>
+              <option value="#AE94F8">Lilla</option>
+              <option value="#7CC4F2">Himmelblå</option>
+              <option value="#B5D86A">Lime</option>
+            </select>
+          </div>
+          <div class="felt">
+            <label for="medlem-rolle">Rolle</label>
+            <select id="medlem-rolle">
+              <option value="member">Medlem</option>
+              <option value="admin">Voksen (kan endre oppgaver og legge til medlemmer)</option>
+            </select>
+          </div>
+          <p id="medlem-melding" role="status"></p>
+          <button class="knapp knapp-korall" type="submit">Legg til medlem</button>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

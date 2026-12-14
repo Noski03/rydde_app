@@ -1,0 +1,10 @@
+node_modules/
+.env
+# Databasefilene SQLite lager midlertidig mens den kjører
+database/*.db-journal
+database/*.db-wal
+database/*.db-shm
+
+# Mine egne notater og innstillinger – skal ikke leveres
+docs/7-demo-manus.md
+.claude/

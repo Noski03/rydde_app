@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statistikk – Husarbeid</title>
+  <link rel="icon" href="/img/favicon.svg">
+  <link rel="stylesheet" href="/css/felles.css">
+  <link rel="stylesheet" href="/css/statistikk.css">
+  <script type="module" src="/js/statistikk.js"></script>
+</head>
+<body class="app">
+  <!-- Første lenke på siden: lar tastaturbrukere hoppe forbi menyen -->
+  <a class="hopp" href="#innhold">Hopp til innhold</a>
+
+  <!-- ===== TOPPLINJE (lik på alle sidene) ===== -->
+  <header class="topplinje">
+    <a class="logo" href="/"><img src="/img/logo.svg" alt=""><span>Husarbeid</span></a>
+    <nav class="hovedmeny" aria-label="Hovedmeny">
+      <ul>
+        <li><a href="/">Oversikt</a></li>
+        <li><a href="/historikk">Historikk</a></li>
+        <li><a href="/statistikk" aria-current="page">Statistikk</a></li>
+        <li id="familie-lenke" hidden><a href="/familie">Familie</a></li>
+      </ul>
+    </nav>
+    <button class="logg-ut" id="logg-ut" type="button">Logg ut</button>
+  </header>
+
+  <main id="innhold" class="side">
+    <h1>Statistikk</h1>
+
+    <!-- Velg periode -->
+    <div class="felt periode">
+      <label for="periode">Periode</label>
+      <select id="periode">
+        <option value="week">Denne uka</option>
+        <option value="month">Siste 4 uker</option>
+      </select>
+    </div>
+
+    <!-- En setning som oppsummerer, f.eks. «Mamma leder med 34 poeng – 38 % av …» -->
+    <p class="innsikt" id="innsikt">Henter statistikk …</p>
+
+    <section class="kort">
+      <h2>Poeng, antall oppgaver og tid brukt</h2>
+      <!-- Søylene lages i statistikk.js -->
+      <ul class="soyler" id="soyler"></ul>
+    </section>
+  </main>
+</body>
+</html>

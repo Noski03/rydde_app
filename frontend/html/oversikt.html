@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oversikt – Husarbeid</title>
+  <link rel="icon" href="/img/favicon.svg">
+  <link rel="stylesheet" href="/css/felles.css">
+  <link rel="stylesheet" href="/css/oversikt.css">
+  <script type="module" src="/js/oversikt.js"></script>
+</head>
+<body class="app">
+  <!-- Første lenke på siden: lar tastaturbrukere hoppe forbi menyen -->
+  <a class="hopp" href="#innhold">Hopp til innhold</a>
+
+  <!-- ===== TOPPLINJE (lik på alle sidene) ===== -->
+  <header class="topplinje">
+    <a class="logo" href="/"><img src="/img/logo.svg" alt=""><span>Husarbeid</span></a>
+    <nav class="hovedmeny" aria-label="Hovedmeny">
+      <ul>
+        <li><a href="/" aria-current="page">Oversikt</a></li>
+        <li><a href="/historikk">Historikk</a></li>
+        <li><a href="/statistikk">Statistikk</a></li>
+        <!-- Bare for voksne – JavaScript fjerner «hidden» -->
+        <li id="familie-lenke" hidden><a href="/familie">Familie</a></li>
+      </ul>
+    </nav>
+    <button class="logg-ut" id="logg-ut" type="button">Logg ut</button>
+  </header>
+
+  <main id="innhold" class="oversikt">
+
+    <!-- ===== TAVLA: hvor langt har familien kommet denne uka? ===== -->
+    <section class="tavle">
+      <h1>Denne uka</h1>
+      <p class="stortall"><strong id="antall">0</strong> <span id="mal">av 40</span></p>
+      <p id="igjen">Henter data …</p>
+      <!-- Én rute per oppgave. Rutene lages i oversikt.js. -->
+      <div class="ruter" id="ruter" role="img" aria-label="Ukerektangel"></div>
+      <ul class="forklaring" id="forklaring"></ul>
+    </section>
+
+    <!-- ===== SIDEPANELET ===== -->
+    <div class="sidepanel">
+      <section class="kort">
+        <h2>Din del denne uka</h2>
+        <p class="mine-poeng" id="mine-poeng"></p>
+        <p id="din-del"></p>
+      </section>
+
+      <section class="kort">
+        <h2>Hva har du gjort?</h2>
+        <p class="dempet">Tyngre oppgaver gir flere poeng. Juster tiden hvis det tok lengre eller kortere tid, og trykk «Registrer».</p>
+        <!-- Oppgavelista lages i oversikt.js -->
+        <ul class="oppgaver" id="oppgaver"></ul>
+        <p id="melding" role="status"></p>
+      </section>
+
+      <p><a href="/om">Om appen og kilder</a></p>
+    </div>
+  </main>
+</body>
+</html>

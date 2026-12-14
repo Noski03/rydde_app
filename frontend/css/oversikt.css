@@ -1,0 +1,175 @@
+/* ==========================================================================
+   OVERSIKT
+   Mobil: tavla øverst, sidepanelet under.
+   PC: tavla til venstre (61,8 %), sidepanelet til høyre (38,2 %).
+   ========================================================================== */
+
+/* ===== TAVLA ===== */
+.tavle {
+  background: var(--marine);
+  color: white;
+  padding: 21px;
+}
+
+.tavle h1 {
+  font-size: 20px;
+  color: var(--dempet-lys);
+  margin-bottom: 5px;
+}
+
+/* «26» stort, «av 40» mindre */
+.stortall {
+  margin-bottom: 5px;
+  line-height: 1;
+}
+
+.stortall strong {
+  font-size: 55px;
+}
+
+.stortall span {
+  font-size: 20px;
+  color: var(--dempet-lys);
+}
+
+/* Ukerektangelet: 8 kolonner med ruter. 40 ruter = 8 × 5. */
+.ruter {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+  max-width: 610px;
+  margin: 21px 0;
+}
+
+.rute {
+  aspect-ratio: 1;           /* kvadratiske ruter */
+  border-radius: 5px;
+  background: var(--marine-2); /* tom rute. Fylte ruter får farge fra JavaScript. */
+}
+
+/* Forklaringen: hvem har hvilken farge */
+.forklaring {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 21px;
+}
+
+.forklaring li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.farge {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+}
+
+
+/* ===== SIDEPANELET ===== */
+.sidepanel {
+  padding: 21px;
+}
+
+.oppgaver {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Én oppgave: navnet øverst, minutter og knapp under.
+   flex-wrap: wrap lar innholdet gå over på neste linje, så det får plass
+   på alle skjermer – også de minste mobilene. */
+.oppgaver li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 0;
+  border-top: 1px solid var(--frost);
+}
+
+.oppgaver .navn {
+  flex: 1 1 100%;   /* 100 % bredde = navnet får en egen linje */
+  font-weight: 600;
+}
+
+/* Poeng-merket ved siden av oppgavenavnet, f.eks. «5 poeng» */
+.poeng {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 13px;
+  background: var(--frost);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* «12 poeng» stort øverst i «Din del» */
+.mine-poeng {
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.oppgaver input {
+  width: 80px;
+}
+
+.oppgaver .knapp {
+  flex: 1;          /* knappen fyller resten av linja – stor og lett å treffe */
+}
+
+
+/* ===== NETTBRETT (fra 768 px): mer luft, men fortsatt under hverandre ===== */
+@media (min-width: 768px) {
+  .tavle,
+  .sidepanel {
+    padding: 34px;
+  }
+
+  .stortall strong {
+    font-size: 89px;
+  }
+
+  .stortall span {
+    font-size: 33px;
+  }
+}
+
+
+/* ===== PC (fra 1024 px): tavla og sidepanelet ved siden av hverandre ===== */
+@media (min-width: 1024px) {
+  .oversikt {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  /* Tavla er like høy som skjermen og «kleber» seg til toppen
+     (position: sticky). Når du blar ned i oppgavelista, blir tavla
+     stående – da ser du hele tiden hvor langt familien har kommet. */
+  .tavle {
+    flex: 1.618;      /* det gylne snitt: 61,8 % */
+    padding: 55px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto; /* scroll inne i tavla hvis skjermen er veldig lav */
+  }
+
+  /* Innholdet i tavla samles i en kolonne på maks 610 px midt i tavla,
+     så det ikke blir et stort tomt felt til høyre på store skjermer. */
+  .tavle > * {
+    max-width: 610px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .sidepanel {
+    flex: 1;          /* 38,2 % */
+  }
+}

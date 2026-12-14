@@ -1,0 +1,12 @@
+<!-- Dugnad-logoen for mørk (marineblå) bakgrunn.
+     Et Fibonacci-rektangel på 89 × 55 delt i kvadrater på 55, 34, 21, 13, 8 og 5
+     – mange biter som til sammen blir en helhet, slik en familie fungerer.
+     Fra designsystemet «Dugnad» (laget med Claude Design). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 89 55" width="89" height="55">
+  <rect x="1" y="1" width="53" height="53" rx="4" fill="#FF8A65"/>
+  <rect x="56" y="1" width="32" height="32" rx="3" fill="#FFFFFF"/>
+  <rect x="69" y="35" width="19" height="19" rx="2.5" fill="#FF8A65"/>
+  <rect x="56" y="43" width="11" height="11" rx="2" fill="#FFFFFF"/>
+  <rect x="56" y="35" width="6" height="6" rx="1" fill="#FF8A65"/>
+  <rect x="64" y="35" width="3" height="3" rx=".6" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,44 @@
+/* ==========================================================================
+   STATISTIKK
+   Søylene er helt vanlige HTML-elementer. Bredden settes fra JavaScript
+   i prosent, f.eks. style.width = '42%'.
+   ========================================================================== */
+
+.periode {
+  max-width: 300px;
+}
+
+.innsikt {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.soyler {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+}
+
+/* Navn til venstre, tall til høyre */
+.soyle-topp {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+/* Den grå «skinnen» søyla ligger i */
+.spor {
+  height: 13px;
+  margin-top: 5px;
+  border-radius: 5px;
+  background: var(--frost);
+}
+
+/* Den fargede delen. Bredden settes i statistikk.js. */
+.fyll {
+  height: 100%;
+  border-radius: 5px;
+}

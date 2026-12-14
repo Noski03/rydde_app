@@ -1,0 +1,22 @@
+{
+  "name": "ryddeapp",
+  "version": "1.0.0",
+  "description": "Dugnad – webapp der familiemedlemmer registrerer husarbeid og ser hvem som bidrar.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node database/seed.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0"
+  }
+}
